@@ -1,0 +1,321 @@
+* {
+        box-sizing: border-box;
+    }
+    body {
+        margin: 0;
+        background: #f3f5f3;
+        color: #20332c;
+        font: 15px system-ui,sans-serif;
+    }
+    header {
+        background: #123f32;
+        color: white;
+        padding: 20px 5%;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+    .logo {
+        width: 60px;
+        height: 60px;
+        flex-shrink: 0;
+    }
+
+    .logo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 50%;
+    }
+    header h1 {
+        font: 26px Georgia;
+        margin: 0;
+    }
+    header small {
+        color: #d4e4db;
+    }
+    header .tag {
+        margin-left: auto;
+        border: 1px solid #91b4a1;
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+    }
+    main {
+        max-width: 1200px;
+        margin: 32px auto;
+        padding: 0 20px;
+    }
+    h2 {
+        font-size: 28px;
+        margin: 0 0 6px;
+    }
+    p {
+        line-height: 1.5;
+    }
+    .intro {
+        color: #65756c;
+        margin: 0 0 24px;
+    }
+    .layout {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 20px;
+    }
+    .panel {
+        background: white;
+        border: 1px solid #dce4df;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 4px 18px #173b2810;
+    }
+    aside {
+        padding: 20px;
+    }
+    h3 {
+        margin: 0 0 12px;
+        font-size: 17px;
+    }
+    button,input {
+        font: inherit;
+    }
+    button {
+        cursor: pointer;
+        border: 1px solid #cddbd2;
+        background: white;
+        color: #194c38;
+        border-radius: 8px;
+        padding: 10px 12px;
+    }
+    button:hover {
+        background: #eaf3ed;
+    }
+    button:disabled {
+        opacity: .55;
+        cursor: default;
+    }
+    input {
+        border: 1px solid #ccd8d0;
+        border-radius: 8px;
+        padding: 12px;
+        min-width: 0;
+        width: 100%;
+    }
+    input:focus,button:focus-visible {
+        outline: 2px solid #37865d;
+        outline-offset: 2px;
+    }
+    .faq {
+        display: block;
+        width: 100%;
+        text-align: left;
+        margin: 8px 0;
+        font-size: 14px;
+    }
+    .faq-category {
+        margin-bottom: 10px;
+        border: 1px solid #d5dfd9;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .faq-category summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px;
+        background: #edf3ef;
+        color: #174b36;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+    }
+
+    .faq-category summary::-webkit-details-marker {
+        display: none;
+    }
+
+    .faq-category summary::after {
+        content: "▸";
+        transition: transform 0.2s ease;
+    }
+
+    .faq-category[open] summary::after {
+        transform: rotate(90deg);
+    }
+
+    .faq-category summary:hover {
+        background: #dce9e1;
+    }
+
+    .faq-questions {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .faq-question {
+        width: 100%;
+        padding: 12px 14px;
+        background: white;
+        color: #333;
+        border: none;
+        border-top: 1px solid #e5e5e5;
+        text-align: left;
+        font-size: 14px;
+        cursor: pointer;
+    }
+
+    .faq-question:hover {
+        background: #f0f6f2;
+        color: #174b36;
+    }
+    .category {
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6b7d72;
+        margin-top: 20px;
+    }
+    .chathead {
+        padding: 18px 22px;
+        border-bottom: 1px solid #e1e7e3;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .avatar {
+        background: #e2eee5;
+        color: #205a40;
+        border-radius: 12px;
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        font-weight: bold;
+        flex-shrink: 0;
+    }
+    .chathead small {
+        color: #60766a;
+    }
+    .chat-link {
+        color: #176b45;
+        text-decoration: underline;
+        font-weight: 600;
+        cursor: pointer;
+        overflow-wrap: anywhere;
+    }
+
+    .chat-link:hover {
+        color: #0b4029;
+    }
+
+    .msg {
+        white-space: pre-wrap;
+    }
+    .reset {
+        margin-left: auto;
+        font-size: 13px;
+    }
+    .messages {
+        height: 410px;
+        overflow: auto;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        background: #fcfdfc;
+    }
+    .msg {
+        max-width: 86%;
+        padding: 13px 16px;
+        border-radius: 12px;
+        line-height: 1.55;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+    .bot {
+        background: #edf2ee;
+        align-self: flex-start;
+        border-bottom-left-radius: 3px;
+    }
+    .user {
+        background: #205b43;
+        color: white;
+        align-self: flex-end;
+        border-bottom-right-radius: 3px;
+    }
+    .source {
+        display: block;
+        font-size: 12px;
+        color: #587060;
+        margin-top: 10px;
+        border-top: 1px solid #d3dfd6;
+        padding-top: 8px;
+    }
+    .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 10px;
+    }
+    .actions button {
+        font-size: 12px;
+        padding: 7px 10px;
+    }
+    .status {
+        font-size: 13px;
+        color: #205b43;
+        margin-top: 8px;
+    }
+    .compose {
+        display: flex;
+        gap: 10px;
+        padding: 16px 20px 8px;
+    }
+    .primary {
+        background: #205b43;
+        color: white;
+        border-color: #205b43;
+    }
+    .primary:hover {
+        background: #164531;
+    }
+    .note {
+        font-size: 12px;
+        color: #68796f;
+        padding: 0 20px 15px;
+    }
+    .typing {
+        animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+        50% {
+            opacity: .4;
+        }
+
+    }
+    footer {
+        text-align: center;
+        color: #68796f;
+        font-size: 12px;
+        margin: 20px;
+    }
+    #empty {
+        font-size: 13px;
+        color: #68796f;
+    }
+    @media (max-width:760px) {
+        .layout {
+            grid-template-columns: 1fr;
+        }
+        .messages {
+            height: 360px;
+        }
+        header h1 {
+            font-size: 20px;
+        }
+        header .tag {
+            display: none;
+        }
+    }
