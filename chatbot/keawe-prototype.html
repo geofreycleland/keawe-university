@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+    Keawe University | Student Support
+  </title>
+  <!-- CSS: appearance and responsive layout -->
+  <link rel="stylesheet" href="style.css">
+ </head>
+ <body>
+  <!-- HTML: student support portal -->
+  <header>
+   <div class="logo">
+    <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank">
+     <img src="Keawe.png" alt="Keawe" class="img-fluid">
+    </a>
+   </div>
+   <div>
+    <h1>
+     Keawe University
+    </h1>
+    <small>
+     Student Experience Initiative
+    </small>
+   </div>
+   <span class="tag">
+    PROTOTYPE · DEMO
+   </span>
+  </header>
+  <main>
+   <h2>
+    Student Support Center
+   </h2>
+   <p class="intro">
+    One place to find answers, explore resources, and connect with university support.
+   </p>
+   <div class="layout">
+    <aside class="sidebar">
+        <h2>Frequently Asked Questions</h2>
+        <p>Select a department to explore questions.</p>
+
+        <div id="faq-list"></div>
+    </aside>
+    <section class="panel">
+     <div class="chathead">
+      <div class="avatar">
+       AI
+      </div>
+      <div>
+       <strong>
+        Keawe Student Assistant
+       </strong>
+       <br/>
+       <small>
+        ● Available · Simulated assistant
+       </small>
+      </div>
+      <button class="reset" id="reset">
+       ↻ Reset demo
+      </button>
+     </div>
+     <div aria-live="polite" class="messages" id="messages" role="log">
+     </div>
+     <form class="compose" id="form">
+      <input aria-label="Your question" autocomplete="off" id="question" placeholder="Ask a student support question…" required=""/>
+      <button class="primary" id="send">
+       Send
+      </button>
+     </form>
+     <div class="note">
+      Scripted demonstration. Sample policies only. Do not enter personal information.
+     </div>
+    </section>
+   </div>
+   <footer>
+    ITM 680 · Unified Help Desk &amp; Knowledge Base · Fictional university demonstration
+   </footer>
+  </main>
+  <!-- JavaScript: chatbot behavior and sample knowledge base -->
+  <script>
+   
+    // EDIT SAMPLE QUESTIONS AND ANSWERS HERE.
+
+const website = 'https://geofreycleland.github.io/keawe-university/';
+
+const faqs = [
+    // ==============================
+    // ADMISSIONS
+    // ==============================
+    {
+        dept: 'Admissions',
+        q: 'When is the application deadline?',
+        keys: /admission.*deadline|application.*deadline|deadline.*apply|deadline.*admission|when.*apply.*(university|college)/i,
+        a: `The Fall 2027 undergraduate application deadline is April 1, 2027. This applies to both first-year and transfer students.
+
+More information:
+${website}#apply`
+    },
+    {
+        dept: 'Admissions',
+        q: 'How do I apply as a transfer student?',
+        keys: /transfer.*(student|apply|application|credit)|apply.*transfer/i,
+        a: `Transfer applicants should:
+
+1. Request official transcripts from each college attended.
+2. Keep course descriptions for transfer credit review.
+3. Visit the applicant portal.
+
+The application deadline is April 1, 2027.
+
+More information:
+${website}#apply`
+    },
+    {
+        dept: 'Admissions',
+        q: 'How do I apply as a first-year student?',
+        keys: /first.year.*(apply|student|application)|freshman.*(apply|admission)|apply.*first.year/i,
+        a: `First-year applicants should:
+
+1. Choose an intended major.
+2. Request a high school transcript.
+3. Include any college coursework completed during high school.
+4. Visit the applicant portal.
+
+The application deadline is April 1, 2027.
+
+More information:
+${website}#apply`
+    },
+    {
+        dept: 'Admissions',
+        q: 'How do I submit my transcripts?',
+        keys: /transcript/i,
+        a: `First-year applicants should request their high school transcript. Transfer applicants should request official transcripts from every college attended.
+
+Admitted students should ask their school to send their final transcript to the Office of Admissions.
+
+More information:
+${website}#apply`
+    },
+    {
+        dept: 'Admissions',
+        q: 'What should I do after being admitted?',
+        keys: /checklist|already admitted|after.*admitted|after.*accepted|new student.*steps|next steps.*admission/i,
+        a: `Complete the Fall 2027 New Student Checklist:
+
+1. Activate your student account.
+2. Apply for financial aid by March 1, 2027, for priority consideration.
+3. Submit your final transcripts.
+4. Attend new student orientation.
+5. Plan your classes and check your registration window.
+
+View your checklist:
+${website}#checklist`
+    },
+    {
+        dept: 'Admissions',
+        q: 'How can I visit the campus?',
+        keys: /campus.*(visit|tour|open house)|visit.*campus|walking tour|virtual tour|open house/i,
+        a: `Keawe University offers campus visits in Mānoa.
+
+Campus open house:
+January 23, 2027, at 9:00 AM.
+Meet at the Admissions courtyard beside the Student Services Building.
+
+The 45-minute tour includes the library, classrooms, and Student Center.
+
+Regular tours:
+Fridays at 10:00 AM, starting at Admissions in Room 101.
+
+Contact Admissions for virtual or accessible tours.
+
+More information:
+${website}#visit`
+    },
+    {
+        dept: 'Admissions',
+        q: 'What are the Admissions Office hours?',
+        keys: /admissions?.*(office|hours|contact|email|location|room)|contact.*admissions?/i,
+        a: `Office of Admissions
+
+Location: Student Services Building, Room 101
+Hours: Monday–Friday, 8:00 AM–4:00 PM HST
+Demo email: admissions@keawe.example
+
+Office directory:
+${website}#directory`
+    },
+
+    // ==============================
+    // FINANCIAL AID
+    // ==============================
+    {
+        dept: 'Financial Aid',
+        q: 'When is the financial aid priority deadline?',
+        keys: /(financial aid|fafsa|aid|priority).*(deadline|due|date)|deadline.*(financial aid|fafsa|aid)|when.*apply.*(financial aid|fafsa|aid)/i,
+        a: `The approved Fall 2027 financial aid priority deadline is March 1, 2027.
+
+This applies to incoming and continuing undergraduate students.
+
+Submit your financial aid application by this date for priority consideration.
+
+Source: Office of Financial Aid
+Knowledge Base Article: FA-2027-01
+
+Approved policy:
+${website}?approved=1#article`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'What if I miss the financial aid deadline?',
+        keys: /(miss|missed|late|extension|exception).*(financial aid|aid|fafsa|priority)|financial aid.*(late|miss|extension|exception)|miss.*deadline/i,
+        a: `If you miss the financial aid priority deadline, contact the Office of Financial Aid to discuss your available options.
+
+Only Financial Aid staff can review exception requests and individual circumstances.
+
+Office directory:
+${website}#directory`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'What financial aid documents do I need?',
+        keys: /(financial aid|aid|fafsa).*(document|requirement)|supporting documents.*aid|outstanding.*aid/i,
+        a: `Check MyKeawe for any supporting documents requested by the Office of Financial Aid.
+
+If additional documents are requested, follow the deadline listed on your individual notice.
+
+More information:
+${website}#dates`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'What scholarships and grants are available?',
+        keys: /scholarship|grant|keawe scholars|island access/i,
+        a: `Keawe University offers the following financial assistance opportunities:
+
+Keawe Scholars Award:
+Incoming first-year students are considered based on the academic record in their admission application.
+
+Island Access Grant:
+Students from neighboring islands can request a review of travel and technology expenses. Funding depends on demonstrated need and availability.
+
+More information:
+${website}#scholarships`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'How much is tuition?',
+        keys: /tuition|college cost|cost.*semester|cost.*credit|tuition fee/i,
+        a: `Keawe University provides a Fall 2027 tuition estimator.
+
+Your estimated semester cost depends on:
+
+1. Number of credits.
+2. Study format (campus, hybrid, or online).
+
+The estimate excludes housing, books, and financial aid.
+
+Tuition estimator:
+${website}#tuition`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'Where can I view my financial aid award?',
+        keys: /financial aid.*award|award.*notice|aid.*status|financial aid.*status/i,
+        a: `You can review your financial aid award through the Financial Aid section of your student account.
+
+The MyKeawe portal preview shows where to get started.
+
+Student portal:
+${website}#portal`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'What are the Financial Aid Office hours?',
+        keys: /financial aid.*(office|hours|contact|email|location|room)|contact.*financial aid/i,
+        a: `Office of Financial Aid
+
+Location: Student Services Building, Room 112
+Hours: Monday–Friday, 8:00 AM–4:00 PM HST
+Demo email: aid@keawe.example
+
+Office directory:
+${website}#directory`
+    },
+    {
+        dept: 'Financial Aid',
+        q: 'How do I apply for financial aid?',
+        keys: /financial aid|fafsa|apply.*aid/i,
+        a: `To apply for financial aid:
+
+1. Complete the financial aid application for the 2027–2028 academic year.
+2. Check MyKeawe for requested supporting documents.
+3. Submit your application by March 1, 2027, for priority consideration.
+
+Contact Financial Aid for individual eligibility questions.
+
+More information:
+${website}?approved=1#aid`
+    },
+
+    // ==============================
+    // REGISTRATION
+    // ==============================
+    {
+        dept: 'Registration',
+        q: 'How do I drop or withdraw from a class?',
+        keys: /drop|withdraw/i,
+        a: `The university website does not currently provide a confirmed course withdrawal procedure or deadline.
+
+Please contact the Office of Registration before dropping or withdrawing from a course.
+
+Location: Student Services Building, Room 115
+Hours: Monday–Friday, 9:00 AM–4:00 PM HST
+
+Office directory:
+${website}#directory`
+    },
+    {
+        dept: 'Registration',
+        q: 'How do I clear a registration hold?',
+        keys: /registration hold|account hold|clear.*hold|remove.*hold|hold.*registration/i,
+        a: `To resolve a registration hold:
+
+1. Open MyKeawe.
+2. Review the holds on your student account.
+3. Identify the office associated with the hold.
+4. Contact that office for instructions on clearing it.
+
+More information:
+${website}#registration`
+    },
+    {
+        dept: 'Registration',
+        q: 'When does registration open?',
+        keys: /when.*(register|registration|enroll)|registration.*(date|open|begin|deadline|time|appointment)|register.*when/i,
+        a: `Fall 2027 registration appointments for continuing students begin April 12, 2027.
+
+Check MyKeawe for your individual registration time.
+
+Incoming students receive registration instructions during new student orientation.
+
+More information:
+${website}#registration`
+    },
+    {
+        dept: 'Registration',
+        q: 'What are the Registration Office hours?',
+        keys: /registration.*(office|hours|contact|email|location|room)|contact.*registration/i,
+        a: `Office of Registration
+
+Location: Student Services Building, Room 115
+Hours: Monday–Friday, 9:00 AM–4:00 PM HST
+Demo email: registration@keawe.example
+
+Office directory:
+${website}#directory`
+    },
+    {
+        dept: 'Registration',
+        q: 'How do I register for classes?',
+        keys: /register|registration|enroll.*class|sign up.*class/i,
+        a: `To prepare for Fall 2027 registration:
+
+1. Review your course options with your academic advisor.
+2. Open the MyKeawe student portal.
+3. Check your assigned registration time and any holds.
+4. Contact the appropriate office if you need to clear a hold.
+
+Continuing student registration begins April 12, 2027.
+
+Incoming students receive instructions during orientation.
+
+More information:
+${website}#registration`
+    },
+
+    // ==============================
+    // ACADEMICS
+    // ==============================
+    {
+        dept: 'Academic Affairs',
+        q: 'When do fall classes begin?',
+        keys: /when.*classes.*(start|begin)|first day.*class|semester.*(start|begin)|fall.*start/i,
+        a: `Fall 2027 classes begin on August 23, 2027.
+
+This applies to all programs.
+
+Academic calendar:
+${website}#calendar`
+    },
+    {
+        dept: 'Academic Affairs',
+        q: 'What majors and degree programs are available?',
+        keys: /major|degree|undergraduate program|academic program|what.*program/i,
+        a: `Keawe University lists the following undergraduate programs:
+
+- Business Administration (Hybrid)
+- Information Systems (Online)
+- Environmental Studies (Campus)
+- Psychology (Online)
+- Education (Hybrid)
+- Biology (Campus)
+
+More information:
+${website}#programs`
+    },
+    {
+        dept: 'Academic Affairs',
+        q: 'What courses are available?',
+        keys: /course finder|course list|available.*(course|class)|find.*(course|class)|browse.*(course|class)|online class|hybrid class/i,
+        a: `The Fall 2027 Course Finder allows students to browse sample courses by study format.
+
+Example courses:
+
+- BUS 201: Principles of Management
+- IS 210: Data and Decisions
+- ENV 110: Island Ecosystems
+- PSY 100: Introduction to Psychology
+- ED 220: Teaching in Hawaiʻi
+- BIO 101: General Biology
+
+Course finder:
+${website}#courses`
+    },
+    {
+        dept: 'Academic Affairs',
+        q: 'Where can I find the academic calendar?',
+        keys: /academic calendar|important dates|semester dates|school calendar|academic deadline/i,
+        a: `Important Fall 2027 dates:
+
+January 23: Campus open house
+February 10: Paying for college information session
+March 1: Financial aid priority deadline
+April 1: Undergraduate application deadline
+April 12: Continuing student registration begins
+August 16: In-person new student orientation
+August 17: Online new student orientation
+August 23: First day of fall classes
+
+Academic calendar:
+${website}#calendar`
+    },
+
+    // ==============================
+    // STUDENT SERVICES
+    // ==============================
+    {
+        dept: 'Student Services',
+        q: 'When is the paying for college information session?',
+        keys: /paying for college|financial aid.*(session|event|workshop)|college.*information session/i,
+        a: `The Paying for College information session takes place online on February 10, 2027, at 5:30 PM HST.
+
+The session covers scholarships, grants, and understanding financial aid award notices.
+
+Contact Financial Aid for access details.
+
+More information:
+${website}#orientation`
+    },
+    {
+        dept: 'Student Services',
+        q: 'When is new student orientation?',
+        keys: /orientation/i,
+        a: `Fall 2027 new student orientation:
+
+In-person:
+August 16, 2027, at 9:00 AM
+Location: Student Center
+
+Online:
+August 17, 2027, at 4:00 PM HST
+
+Students will meet their academic advisors and plan their fall schedules.
+
+More information:
+${website}#orientation`
+    },
+    {
+        dept: 'Student Services',
+        q: 'How do I activate my student account?',
+        keys: /activate.*account|account activation|activate.*portal|student account.*setup/i,
+        a: `Follow the instructions in your admission letter to activate your student account and access MyKeawe.
+
+The demonstration portal does not require sign-in or personal information.
+
+Student portal:
+${website}#portal`
+    },
+    {
+        dept: 'Student Services',
+        q: 'How do I access the student portal?',
+        keys: /mykeawe|student portal|applicant portal|log.?in|sign.?in|password/i,
+        a: `MyKeawe is the student and applicant portal.
+
+The portal provides access to:
+
+- New Student Checklist
+- Financial aid deadlines
+- Registration information
+- Course Finder
+
+The current website is a demonstration and does not require sign-in or personal information.
+
+Open MyKeawe:
+${website}#portal`
+    },
+    {
+        dept: 'Student Services',
+        q: 'What accessibility services are available?',
+        keys: /accessibility|accessible|accommodation|disability|large.print|medical document/i,
+        a: `Students can request assistance with course materials and campus access.
+
+Contact Student Services for:
+
+- Accessible campus tours
+- Large-print materials
+- Assistance navigating enrollment
+
+Do not send medical documents through email.
+
+More information:
+${website}#access`
+    },
+    {
+        dept: 'Student Services',
+        q: 'How is my personal information protected?',
+        keys: /privacy|personal information|personal data|data security|student data|safe.*information/i,
+        a: `The Keawe University demonstration website runs in your browser.
+
+- No account system is implemented.
+- No forms are submitted.
+- Checklist progress resets when the page reloads.
+- Search terms may appear in your browser history.
+
+Please use sample information only and avoid entering sensitive personal information.
+
+Privacy information:
+${website}#privacy`
+    },
+    {
+        dept: 'Student Services',
+        q: 'What services are available to students?',
+        keys: /student services|student support|help desk|student assistance/i,
+        a: `Student Services helps students with:
+
+- Enrollment
+- Registration
+- Student accounts
+- New student orientation
+- Financial aid information
+- Accessibility assistance
+- Department contact information
+
+More information:
+${website}#services`
+    },
+    {
+        dept: 'Student Services',
+        q: 'How do I contact a university department?',
+        keys: /directory|office hours|contact|phone number|email address|department.*location/i,
+        a: `University Office Directory
+
+All three offices are located in the Student Services Building on the Mānoa campus.
+
+Admissions:
+Room 101
+Monday–Friday, 8:00 AM–4:00 PM HST
+admissions@keawe.example
+
+Financial Aid:
+Room 112
+Monday–Friday, 8:00 AM–4:00 PM HST
+aid@keawe.example
+
+Registration:
+Room 115
+Monday–Friday, 9:00 AM–4:00 PM HST
+registration@keawe.example
+
+These are fictional email addresses for demonstration purposes.
+
+Office directory:
+${website}#directory`
+    },
+
+    // ==============================
+    // GENERAL UNIVERSITY INFORMATION
+    // ==============================
+    {
+        dept: 'General Information',
+        q: 'Where is Keawe University located?',
+        keys: /where.*university|where.*keawe|university.*location|campus.*location|university.*address/i,
+        a: `Keawe University is located in Mānoa Valley, Honolulu, Hawaiʻi, on the island of Oʻahu.
+
+Students can study on campus, online, or through hybrid programs.
+
+More information:
+${website}#about`
+    },
+    {
+        dept: 'General Information',
+        q: 'What is Keawe University?',
+        keys: /about.*(keawe|university)|what is keawe|how many students|student population|private university/i,
+        a: `Keawe University is a fictional private university serving approximately 7,500 students across Oʻahu and the neighboring Hawaiian islands.
+
+The university offers campus, online, and hybrid learning opportunities.
+
+More information:
+${website}#about`
+    },
+
+    // ==============================
+    // GENERAL ADMISSIONS
+    // Keep broad matches near the end.
+    // ==============================
+    {
+        dept: 'Admissions',
+        q: 'How do I apply to Keawe University?',
+        keys: /apply|applying|admission|application/i,
+        a: `To apply to Keawe University:
+
+1. Review the first-year or transfer application requirements.
+2. Choose your intended major.
+3. Request the required transcripts.
+4. Visit the applicant portal.
+
+The Fall 2027 undergraduate application deadline is April 1, 2027.
+
+Financial aid has a separate priority deadline of March 1, 2027.
+
+Application information:
+${website}#apply`
+    }
+];
+
+
+    // Browser elements and temporary demo state.
+    const $ = id => document.getElementById(id), log = $('messages');
+    let busy = false, timer, ticket = 0;
+
+    // Create a message bubble and scroll to the latest message.
+    function bubble(text, kind = 'bot') {
+        const el = document.createElement('div');
+        el.className = 'msg ' + kind;
+
+        if (kind === 'bot') {
+            appendLinkedText(el, text);
+        } else {
+            el.textContent = text;
+        }
+
+        log.append(el);
+        log.scrollTop = log.scrollHeight;
+
+        return el;
+    }
+
+    // Add clickable actions below a message.
+    function buttons(el, items) {
+        const row = document.createElement('div');
+        row.className = 'actions';
+        items.forEach(([label, fn]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = label;
+            b.onclick = () => fn(row);
+            row.append(b);
+        });
+        el.append(row);
+    }
+
+    // Display a confirmation below a message.
+    function status(el, text) {
+        const s = document.createElement('div');
+        s.className = 'status';
+        s.textContent = text;
+        el.append(s);
+        log.scrollTop = log.scrollHeight;
+    }
+
+    // Simulate a support ticket; nothing is sent to a real department.
+    function escalation(el, dept) {
+        buttons(el, [
+            [
+                'Create support ticket', row => {
+                    row.remove();
+                    status(el, '✓ Demo ticket KU-' + String(++ticket).padStart(3, '0') + ' created. Routed to ' + dept + '. No real request was sent.');
+                }
+            ], [
+                'Not now', row => {
+                    row.remove();
+                    status(el, 'No ticket created.');
+                }
+            ]
+        ]);
+    }
+
+    // Choose a department, check for personal inquiries, then look up a matching FAQ.
+    function answer(q) {
+        let dept = /financial aid|fafsa|scholarship/i.test(q) ? 'Financial Aid' : /register|registration|class|course/i.test(q) ? 'Registration' : /admission|application/i.test(q) ? 'Admissions' : 'Student Support';
+        if (/status|processed|my account|my record|human|staff|contact student support|hold|personal/i.test(q)) {
+            escalation(bubble('I can help with general information, but I cannot access personal student records or resolve this request directly. Would you like me to route your request to ' + dept + '?'), dept);
+            return;
+        }
+        const f = faqs.find(x => x.q.toLowerCase() === q.toLowerCase()) || faqs.find(x => x.keys.test(q));
+        if (!f) {
+            escalation(bubble('I could not find a reliable answer in the sample knowledge base. I can connect you with a staff member for further assistance.'), dept);
+            return;
+        }
+        const el = bubble(f.a);
+        const source = document.createElement('span');
+        source.className = 'source';
+        source.textContent = 'Source: Sample knowledge base / ' + f.dept;
+        el.append(source);
+        buttons(el, [
+            [
+                'Helpful', row => {
+                    row.remove();
+                    status(el, 'Thank you! Your demo feedback has been recorded.');
+                }
+            ], [
+                'Not helpful', row => {
+                    row.remove();
+                    status(el, 'Thank you for your feedback. Would you like further assistance?');
+                    escalation(el, f.dept);
+                }
+            ]
+        ]);
+    }
+
+    // Display the question and simulate a short typing delay.
+    function send(q) {
+        q = q.trim();
+        if (!q || busy)
+            return;
+        busy = true;
+        $('send').disabled = true;
+        $('question').value = '';
+        bubble(q, 'user');
+        const typing = bubble('Assistant is typing…');
+        typing.classList.add('typing');
+        timer = setTimeout(() => {
+            typing.remove();
+            answer(q);
+            busy = false;
+            $('send').disabled = false;
+            log.scrollTop = log.scrollHeight;
+        }, 850);
+    }
+
+    // Clear temporary state and restore the welcome message.
+    function reset() {
+        clearTimeout(timer);
+
+        busy = false;
+        ticket = 0;
+
+        $('send').disabled = false;
+        $('question').value = '';
+
+        renderFAQs();
+
+        log.replaceChildren();
+
+        bubble(
+            'Aloha! I’m the Keawe Student Assistant. ' +
+            'I can help with admissions, financial aid, ' +
+            'and registration. Ask a question or select ' +
+            'a topic from the knowledge base.'
+        );
+    }
+    function appendLinkedText(element, text) {
+        const urlPattern = /(https?:\/\/[^\s<>"']+)/g;
+
+        element.replaceChildren();
+
+        let lastIndex = 0;
+
+        for (const match of text.matchAll(urlPattern)) {
+            element.append(
+                document.createTextNode(
+                    text.slice(lastIndex, match.index)
+                )
+            );
+
+            const link = document.createElement("a");
+
+            link.href = match[0];
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.textContent = "View more information ↗";
+            link.className = "chat-link";
+
+            element.append(link);
+
+            lastIndex = match.index + match[0].length;
+        }
+
+        element.append(
+            document.createTextNode(text.slice(lastIndex))
+        );
+    }
+
+    // Filter and display the knowledge base by department.
+    function renderFAQs() {
+        const faqList = document.getElementById("faq-list");
+
+        faqList.innerHTML = "";
+
+        // Group questions by department
+        const departments = [...new Set(
+            faqs.map(faq => faq.dept)
+        )];
+
+        departments.forEach(dept => {
+            const category = document.createElement("details");
+            category.className = "faq-category";
+
+            // Department dropdown heading
+            const heading = document.createElement("summary");
+            heading.textContent = dept;
+
+            category.appendChild(heading);
+
+            // Container for questions
+            const questions = document.createElement("div");
+            questions.className = "faq-questions";
+
+            faqs.filter(faq => faq.dept === dept)
+                .forEach(faq => {
+                    const button = document.createElement("button");
+
+                    button.className = "faq-question";
+                    button.type = "button";
+                    button.textContent = faq.q;
+
+                    button.addEventListener("click", () => {
+                        send(faq.q);
+                    });
+
+                    questions.appendChild(button);
+                });
+
+            category.appendChild(questions);
+            faqList.appendChild(category);
+        });
+    }
+    
+    renderFAQs();
+
+    // Connect the page controls to the functions above.
+    $('form').onsubmit = e => {
+        e.preventDefault();
+        send($('question').value);
+    };
+
+    $('reset').onclick = reset;
+
+    reset();
+  
+  </script>
+ </body>
+</html>
